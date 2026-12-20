@@ -1,0 +1,257 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Atharva Gupta — Full Stack Developer</title>
+  <script>
+    (() => {
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('atharva-profile-theme'); } catch (_) {}
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = initialTheme;
+      document.querySelector('meta[name="theme-color"]').content = initialTheme === 'dark' ? '#11131a' : '#f5f6fa';
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f6fa;
+      --surface: #fff;
+      --text: #202437;
+      --muted: #626a7e;
+      --accent: #6658d9;
+      --accent-soft: #f0edff;
+      --border: #e9eaf0;
+      --shadow: 0 22px 65px rgb(34 39 68 / 10%), 0 3px 12px rgb(34 39 68 / 4%);
+      --focus: #8d82f3;
+      --skeleton: #ececf2;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #11131a;
+      --surface: #1b1e28;
+      --text: #f2f2f7;
+      --muted: #a0a5b5;
+      --accent: #9a8cf2;
+      --accent-soft: #2a2645;
+      --border: #303441;
+      --shadow: 0 22px 65px rgb(0 0 0 / 32%), 0 3px 12px rgb(0 0 0 / 16%);
+      --focus: #b8adff;
+      --skeleton: #292d39;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--page); }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 16px;
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+    .profile-card {
+      width: min(100%, 470px);
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+    }
+    .topbar { min-height: 40px; display: flex; justify-content: flex-end; }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease, transform 160ms ease;
+    }
+    .theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+    .theme-toggle:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .theme-toggle svg { width: 17px; height: 17px; color: var(--accent); }
+    .identity { padding: 24px 0 23px; text-align: center; }
+    .avatar {
+      width: 102px;
+      aspect-ratio: 1;
+      margin: 0 auto 19px;
+      display: grid;
+      place-items: center;
+      border: 4px solid var(--surface);
+      border-radius: 50%;
+      outline: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 2rem;
+      font-weight: 760;
+      letter-spacing: -.065em;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+    }
+    h1 { margin: 0; font-size: clamp(1.75rem, 7vw, 2.15rem); line-height: 1.12; letter-spacing: -.055em; }
+    .role { margin: 9px 0 0; color: var(--accent); font-size: 1rem; font-weight: 650; }
+    .location { margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+    .location svg { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; }
+    .divider { height: 1px; background: var(--border); transition: background-color 240ms ease; }
+    .section { padding-top: 22px; }
+    .section-heading { margin: 0 0 13px; font-size: .78rem; font-weight: 750; letter-spacing: .105em; text-transform: uppercase; }
+    .skills .section-heading { color: var(--muted); text-align: center; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .tag { padding: 8px 13px; border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--border)); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .86rem; font-weight: 650; transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease; }
+    .activity { margin-top: 24px; padding-top: 21px; border-top: 1px solid var(--border); transition: border-color 240ms ease; }
+    .activity-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .activity-head .section-heading { margin: 0; letter-spacing: -.01em; text-transform: none; font-size: 1rem; }
+    .github-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .78rem; font-weight: 600; text-decoration: none; }
+    .github-link:hover, .repo-link:hover { color: var(--accent); }
+    .github-link svg { width: 16px; height: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 19px; }
+    .stat { padding: 12px 13px; border: 1px solid var(--border); border-radius: 13px; background: color-mix(in srgb, var(--surface) 92%, var(--page)); transition: background-color 240ms ease, border-color 240ms ease; }
+    .stat-value { display: block; font-size: 1.22rem; font-weight: 730; letter-spacing: -.04em; }
+    .stat-label { display: block; margin-top: 2px; color: var(--muted); font-size: .75rem; }
+    .repo-title { margin: 0 0 8px; color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .repo-list { display: grid; gap: 2px; }
+    .repo-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; color: var(--text); font-size: .88rem; font-weight: 620; text-decoration: none; transition: color 180ms ease; }
+    .repo-link + .repo-link { border-top: 1px solid var(--border); }
+    .repo-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .repo-link svg { flex: 0 0 auto; width: 15px; height: 15px; color: var(--muted); }
+    .fallback { margin: 0; padding: 13px; border-radius: 12px; background: var(--accent-soft); color: var(--muted); font-size: .83rem; line-height: 1.5; }
+    .skeleton { overflow: hidden; position: relative; background: var(--skeleton); border-radius: 8px; }
+    .skeleton::after { position: absolute; inset: 0; content: ""; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 48%), transparent); animation: shimmer 1.35s infinite; }
+    .sk-stat { height: 58px; }
+    .sk-line { width: 100%; height: 35px; margin-top: 3px; }
+    @keyframes shimmer { to { transform: translateX(100%); } }
+    @media (min-width: 600px) {
+      body { padding: 44px 24px; }
+      .profile-card { padding: 25px 32px 28px; }
+      .identity { padding-top: 28px; padding-bottom: 27px; }
+      .avatar { width: 110px; font-size: 2.15rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <div class="topbar">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.6A8.3 8.3 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/></svg>
+        <span class="toggle-label">Dark mode</span>
+      </button>
+    </div>
+    <section class="identity" aria-label="Profile">
+      <div class="avatar" aria-hidden="true">AG</div>
+      <h1 id="profile-name">Atharva Gupta</h1>
+      <p class="role">Full Stack Developer</p>
+      <p class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Indore, India</p>
+    </section>
+    <div class="divider" aria-hidden="true"></div>
+    <section class="section skills" aria-labelledby="skills-heading">
+      <h2 class="section-heading" id="skills-heading">Technical skills</h2>
+      <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+    </section>
+    <section class="activity" aria-labelledby="activity-heading" aria-live="polite">
+      <div class="activity-head">
+        <h2 class="section-heading" id="activity-heading">GitHub Activity</h2>
+        <a class="github-link" href="https://github.com/Atharvagupta12" target="_blank" rel="noopener noreferrer" aria-label="Open Atharva's GitHub profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.77 2.07 3.1 1.58.1-.72.39-1.21.7-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.5.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          GitHub profile
+        </a>
+      </div>
+      <div id="github-content" aria-busy="true">
+        <div class="stats" aria-hidden="true"><div class="skeleton sk-stat"></div><div class="skeleton sk-stat"></div></div>
+        <div class="repo-title">Recently updated</div>
+        <div aria-hidden="true"><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div></div>
+        <span class="sr-only" role="status">Loading GitHub activity</span>
+      </div>
+    </section>
+  </main>
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('theme-toggle');
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('atharva-profile-theme'); } catch (_) {}
+      let theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (systemTheme.matches ? 'dark' : 'light');
+
+      function applyTheme(nextTheme) {
+        theme = nextTheme;
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        button.setAttribute('aria-pressed', String(dark));
+        button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+        button.querySelector('.toggle-label').textContent = dark ? 'Light mode' : 'Dark mode';
+        button.querySelector('.toggle-icon').innerHTML = dark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+          : '<path d="M20.2 15.6A8.3 8.3 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/>';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#11131a' : '#f5f6fa';
+      }
+      applyTheme(theme);
+      button.addEventListener('click', () => {
+        const next = theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('atharva-profile-theme', next); } catch (_) {}
+      });
+      systemTheme.addEventListener?.('change', event => {
+        if (savedTheme !== 'light' && savedTheme !== 'dark') applyTheme(event.matches ? 'dark' : 'light');
+      });
+
+      const content = document.getElementById('github-content');
+      const username = 'Atharvagupta12';
+      const safeCount = value => Number.isFinite(value) ? value.toLocaleString() : '0';
+      async function loadGitHub() {
+        try {
+          const headers = { Accept: 'application/vnd.github+json' };
+          const [profileResponse, reposResponse] = await Promise.all([
+            fetch(`https://api.github.com/users/${username}`, { headers }),
+            fetch(`https://api.github.com/users/${username}/repos?type=owner&sort=updated&direction=desc&per_page=3`, { headers })
+          ]);
+          if (!profileResponse.ok || !reposResponse.ok) throw new Error('GitHub activity is temporarily unavailable.');
+          const [profile, repos] = await Promise.all([profileResponse.json(), reposResponse.json()]);
+          if (!Array.isArray(repos)) throw new Error('Unexpected GitHub response.');
+          const repoMarkup = repos.length
+            ? repos.slice(0, 3).map(repo => `<a class="repo-link" href="${safeRepoURL(repo.html_url) || 'https://github.com/Atharvagupta12'}" target="_blank" rel="noopener noreferrer"><span>${escapeHTML(repo.name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a>`).join('')
+            : '<p class="fallback">No public repositories to show yet.</p>';
+          content.setAttribute('aria-busy', 'false');
+          content.innerHTML = `<div class="stats"><div class="stat"><span class="stat-value">${safeCount(profile.public_repos)}</span><span class="stat-label">Public repositories</span></div><div class="stat"><span class="stat-value">${safeCount(profile.followers)}</span><span class="stat-label">Followers</span></div></div><h3 class="repo-title">Recently updated</h3><div class="repo-list">${repoMarkup}</div>`;
+        } catch (_) {
+          content.setAttribute('aria-busy', 'false');
+          content.innerHTML = '<p class="fallback" role="status">GitHub activity could not load right now. Please visit the GitHub profile to see the latest.</p>';
+        }
+      }
+      function safeRepoURL(value) {
+        try {
+          const url = new URL(value);
+          return url.protocol === 'https:' && url.hostname === 'github.com' ? url.href : null;
+        } catch (_) { return null; }
+      }
+      function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+      }
+      loadGitHub();
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
